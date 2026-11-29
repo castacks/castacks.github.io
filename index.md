@@ -19,6 +19,9 @@ Our mission is to advance state-of-the-art autonomy.
 We are proud to be part of the [Robotics Institute](https://www.ri.cmu.edu/) at [Carnegie Mellon University](https://www.cmu.edu/).
 
 # Highlights
+
+Explore [DisasterWorld](https://disasterworld.github.io/), a benchmark for multi-robot survivor search in simulated disaster environments.
+
 {% assign posts = site.posts | where:"categories","highlights" %}
 <div class="columns is-multiline">
     {% for post in posts %}
