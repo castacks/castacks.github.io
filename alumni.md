@@ -10,8 +10,30 @@ hide_footer: false
 <h1 style="font-size:35px;">Former Ph.D. Students</h1>
 <br>
 <div class="columns is-multiline">
-{% assign sorted_person = site.team | where:"category","past_phd" | sort: "graduation_year" | reverse %}
-{% for person in sorted_person %}
+{% comment %}
+  Sort key = "YYYY" + "MM" + "|" + path, sorted descending.
+  Recent graduates come first; within a year, later months come first.
+  If graduation_month is missing/unrecognized, MM = "00", so that person falls
+  after the dated ones of the same year, in the old (reverse-filename) order.
+{% endcomment %}
+{% assign past_phds = site.team | where:"category","past_phd" %}
+{% assign month_names = "jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec" | split: "," %}
+{% assign sort_keys = "" | split: "" %}
+{% for person in past_phds %}
+  {% assign mm = "00" %}
+  {% assign m = person.graduation_month | downcase | strip | slice: 0, 3 %}
+  {% for name in month_names %}
+    {% if name == m %}
+      {% assign mm = forloop.index | prepend: "0" | slice: -2, 2 %}
+    {% endif %}
+  {% endfor %}
+  {% capture key %}{{ person.graduation_year }}{{ mm }}|{{ person.path }}{% endcapture %}
+  {% assign sort_keys = sort_keys | push: key %}
+{% endfor %}
+{% assign sort_keys = sort_keys | sort | reverse %}
+{% for key in sort_keys %}
+{% assign key_path = key | split: "|" | last %}
+{% assign person = past_phds | where: "path", key_path | first %}
 <div class="column is-one-fifth-desktop is-6-tablet">
   <a href="{{ person.url | prepend: site.baseurl }}">
     <div class="card">
