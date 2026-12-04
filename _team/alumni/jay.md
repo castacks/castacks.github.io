@@ -11,7 +11,7 @@ thesis_link: https://www.ri.cmu.edu/app/uploads/2025/05/jay_phd_thesis_draft.pdf
 linkedin: https://www.jaypatrikar.me
 advisors:
  - name: Sebastian Scherer
-current_status: Field AI 
+current_status: Senior Research Scientist, Field AI 
 layout: team_past_member_personal_page
 image: /img/team/past_members/jay.jpg
 link-new-tab: true

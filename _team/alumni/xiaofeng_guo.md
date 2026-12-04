@@ -3,7 +3,7 @@ title: Xiaofeng Guo
 subtitle: Ph.D.
 job_title: Ph.D. 
 category: past_phd
-starting_year: 2019
+starting_year: 2020
 graduation_year: 2026
 graduation_month: March
 thesis_link: https://publications.ri.cmu.edu/bringing-a-hand-to-the-sky-a-unified-framework-for-versatile-aerial-manipulation
