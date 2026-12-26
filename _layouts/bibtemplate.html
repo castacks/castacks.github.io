@@ -51,6 +51,9 @@
 {% if entry.doi %}
 <a href="{{ entry.doi | prepend: 'https://doi.org/' }}" aria-label="doi link for paper"><input type='button' class='button1' value='doi'/></a>
 {% endif %}
+{% if entry.paper %}
+<a href="{{ entry.paper | escape }}" aria-label="Open access paper"><input type='button' class='button4' value='paper'/></a>
+{% endif %}
 {% if entry.preprint %}
 <a href="{{ entry.preprint }}"><input type='button' class='button2' value='preprint'/></a>
 {% endif %}
@@ -60,8 +63,17 @@
 {% if entry.video %}
 <a href="{{ entry.video}}" aria-label="video link for paper"><input type='button' class='button5' value='video'/></a>
 {% endif %}
-{% if entry.code and site.publication_repositories contains entry.key %}
-<a href="{{ entry.code | escape }}" aria-label="Project repository"><input type="button" class="button3" value="GitHub"/></a>
+{% assign code_url = entry.code | default: '' | strip %}
+{% if code_url contains '://' %}
+  {% assign scheme = code_url | split: '://' | first | downcase %}
+  {% assign host = code_url | split: '/' | slice: 2, 1 | first | downcase %}
+  {% if scheme == 'https' or scheme == 'http' %}
+    {% unless host == empty or code_url contains ' ' %}
+      {% assign code_label = 'Code' %}
+      {% if host == 'github.com' or host == 'www.github.com' %}{% assign code_label = 'GitHub' %}{% endif %}
+      <a href="{{ code_url | escape }}" aria-label="Project repository"><input type="button" class="button3" value="{{ code_label }}"/></a>
+    {% endunless %}
+  {% endif %}
 {% endif %}
 </div>
 

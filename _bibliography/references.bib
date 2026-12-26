@@ -1,3 +1,18 @@
+@misc{yu2026raycal,
+	title         = {{RayCal}: Calibrating Generic Ray Models for Any Camera from Video in the Wild},
+	author        = {Yu, Mukai and Fei, Xiang and Wietzke, Anton and Wang, Wenshan and Jeni, L{\'a}szl{\'o} A. and Scherer, Sebastian},
+	year          = {2026},
+	month         = dec,
+	doi           = {10.48550/arXiv.2612.16551},
+	url           = {https://ray-cal.github.io/},
+	preprint      = {https://arxiv.org/abs/2612.16551},
+	eprint        = {2612.16551},
+	archiveprefix = {arXiv},
+	primaryclass  = {cs.CV},
+	video         = {https://youtu.be/2ut5Hj6CaXA},
+	code          = {https://github.com/Calibrate-Everything/RayCal},
+	abstract      = {We present RayCal, a target-free calibration framework that recovers any central camera's ray map from tens of video frames without restricting the camera motion. Instead of a parametric lens model, the ray map is a continuous pixel-to-ray mapping that accommodates arbitrary smooth, invertible distortion. RayCal jointly optimizes the ray map, camera poses, and 3D landmarks from pretrained dense correspondences. Such matchers degrade under strong distortion, yet removing the distortion requires the calibration itself. Our key insight is that tracking and calibration can improve each other from an imperfect start: Progressive Retracking resamples the video through the current ray map into less distorted pinhole views, where the matcher tracks more accurately, and the new tracks in turn refine the ray map. Within the optimization, Iterative Track Admission likewise re-tests previously rejected tracks as the geometry improves. We also provide support maps that show where the calibration is well constrained and where more observations would help. Across various cameras, including pinhole, fisheye, panoramic, and catadioptric cameras under highly complex distortion, RayCal reaches mean angular errors as low as $0.02^\circ$ and reduces error by up to an order of magnitude over state-of-the-art baselines.}
+}
 @misc{nye2026structured,
   title        = {Structured Perception Representations for Off-road Dynamics Learning},
   author       = {Nye, Micah and Triest, Samuel and Sivaprakasam, Matthew and Adu, Isaiah and Scherer, Sebastian and Wang, Wenshan},
@@ -91,25 +106,12 @@
 	booktitle    = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
 	pages        = {6106--6115},
 	doi          = {10.1109/CVPR54509.2026.00573},
-	url          = {https://openaccess.thecvf.com/content/CVPR2026/html/Yu_Unified_Spherical_Frontend_Learning_Rotation-Equivariant_Representations_of_Spherical_Images_from_CVPR_2026_paper.html},
+	url          = {https://tomnotch.com/USF/},
+	paper        = {https://openaccess.thecvf.com/content/CVPR2026/html/Yu_Unified_Spherical_Frontend_Learning_Rotation-Equivariant_Representations_of_Spherical_Images_from_CVPR_2026_paper.html},
 	preprint     = {https://arxiv.org/pdf/2511.18174},
 	video        = {https://youtu.be/Pt7SYRMXv0U},
 	code         = {https://github.com/Tom-Notch/USF},
 	abstract     = {Modern perception increasingly relies on fisheye, panoramic, and other wide field-of-view (FoV) cameras, yet most pipelines still apply planar CNNs designed for pinhole imagery on 2D grids, where image-space neighborhoods misrepresent physical adjacency and models are sensitive to global rotations. Frequency-domain spherical CNNs partially address this mismatch but require costly spherical harmonic transforms that constrain resolution and efficiency. We introduce the Unified Spherical Frontend (USF), a lens-agnostic framework that transforms images from any calibrated camera into a unit-sphere representation via ray-direction correspondences, and performs spherical resampling, convolution, and pooling directly in the spatial domain. USF is modular: projection, location sampling, interpolation, and resolution control are fully decoupled. Its distance-only spherical kernels offer configurable rotation-equivariance (mirroring translation-equivariance in planar CNNs) while avoiding harmonic transforms entirely. We compare standard planar backbones with their spherical counterparts across classification, detection, and segmentation tasks on synthetic (Spherical MNIST) and real-world datasets (PANDORA, Stanford 2D-3D-S), and stress-test robustness to extreme lens distortions, varying FoV, and arbitrary rotations. USF processes high-resolution spherical imagery efficiently and maintains less than 1\% performance drop under random test-time rotations, even without rotational augmentation, and even enables zero-shot generalization from one lens type to unseen wide-FoV lenses with minimal performance degradation.}
-}
-@misc{yu2026raycal,
-	title         = {{RayCal}: Calibrating Generic Ray Models for Any Camera from Video in the Wild},
-	author        = {Yu, Mukai and Fei, Xiang and Wietzke, Anton and Wang, Wenshan and Jeni, L{\'a}szl{\'o} A. and Scherer, Sebastian},
-	year          = {2026},
-	month         = dec,
-	doi           = {10.48550/arXiv.2612.16551},
-	url           = {https://arxiv.org/abs/2612.16551},
-	eprint        = {2612.16551},
-	archiveprefix = {arXiv},
-	primaryclass  = {cs.CV},
-	video         = {https://youtu.be/2ut5Hj6CaXA},
-	code          = {https://github.com/Calibrate-Everything/RayCal},
-	abstract      = {We present RayCal, a target-free calibration framework that recovers any central camera's ray map from tens of video frames without restricting the camera motion. Instead of a parametric lens model, the ray map is a continuous pixel-to-ray mapping that accommodates arbitrary smooth, invertible distortion. RayCal jointly optimizes the ray map, camera poses, and 3D landmarks from pretrained dense correspondences. Such matchers degrade under strong distortion, yet removing the distortion requires the calibration itself. Our key insight is that tracking and calibration can improve each other from an imperfect start: Progressive Retracking resamples the video through the current ray map into less distorted pinhole views, where the matcher tracks more accurately, and the new tracks in turn refine the ray map. Within the optimization, Iterative Track Admission likewise re-tests previously rejected tracks as the geometry improves. We also provide support maps that show where the calibration is well constrained and where more observations would help. Across various cameras, including pinhole, fisheye, panoramic, and catadioptric cameras under highly complex distortion, RayCal reaches mean angular errors as low as $0.02^\circ$ and reduces error by up to an order of magnitude over state-of-the-art baselines.}
 }
 @inproceedings{alama2026radseg,
 	title 		 = {RADSeg: Unleashing Parameter and Compute Efficient Zero-Shot Open-Vocabulary Segmentation Using Agglomerative Models},
@@ -1035,7 +1037,7 @@
 	pages        = {10664--10671},
 	doi          = {10.1109/ICRA46639.2022.9811658},
 	url          = {https://arxiv.org/pdf/2109.08975},
-	code         = {https://github.com/wang-chen/AirLoop},
+	code         = {https://github.com/sair-lab/AirLoop},
 	video        = {https://youtu.be/Gr9i5ONNmz0}
 }
 @inproceedings{he2022towards,
@@ -1223,7 +1225,7 @@
 	booktitle    = {2022 International Conference on Robotics and Automation (ICRA)},
 	doi          = {10.1109/ICRA46639.2022.9811648},
 	url          = {https://arxiv.org/pdf/2205.01791.pdf},
-	code         = {https://github.com/castacks/tartan drive}
+	code         = {https://github.com/castacks/tartan_drive}
 }
 }
 @inproceedings{wang2022lifelong,
@@ -1271,7 +1273,7 @@
 	pages        = {1816--1823},
 	doi          = {10.1109/LRA.2022.3141221},
 	url          = {https://arxiv.org/pdf/2105.00327},
-	code         = {https://github.com/wang-chen/AirCode},
+	code         = {https://github.com/sair-lab/AirCode},
 	video        = {https://youtu.be/ZhW4Qk1tLNQ}
 }
 
