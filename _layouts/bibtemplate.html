@@ -60,9 +60,9 @@
 {% if entry.video %}
 <a href="{{ entry.video}}" aria-label="video link for paper"><input type='button' class='button5' value='video'/></a>
 {% endif %}
-<!-- {% if entry.code %} -->
-<!-- <a href="{{ entry.code }}"><input type='button' class='button3' value='code'/></a> -->
-<!-- {% endif %} -->
+{% if entry.code and site.publication_repositories contains entry.key %}
+<a href="{{ entry.code | escape }}" aria-label="Project repository"><input type="button" class="button3" value="GitHub"/></a>
+{% endif %}
 </div>
 
 <div id="a{{entry.key}}" style="display:none"><pre>{{entry.bibtex}}</pre></div>

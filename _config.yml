@@ -78,6 +78,9 @@ collections:
     output: true
 
 
+# Show repository buttons only for verified public links.
+publication_repositories: [yu2026unified, yu2026raycal]
+
 scholar:
   style: simple-ieee.csl
   bibliography_list_tag: "ol"
